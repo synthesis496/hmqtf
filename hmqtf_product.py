@@ -117,7 +117,8 @@ class HMQTF:
 
     def fib_ratio(self, n_terms):
         f = self._fib[:n_terms]
-        return f[1:] / f[:-1]
+        return f[2:] / f[1:-1]
+
 
     def phi_convergence(self, n_terms):
         return np.abs(self.fib_ratio(n_terms) - self._phi)
