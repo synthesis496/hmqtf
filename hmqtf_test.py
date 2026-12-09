@@ -4,7 +4,7 @@ import hmqtf_product
 
 def t_mirror():
     p = hmqtf_product.HMQTF(d=8, C=0.0)
-    S = np.array([1, 0, 0, 0, 1, 1, 1, 0], dtype=complex)
+    S = np.array((1, 0, 0, 0, 1, 1, 1, 0), dtype=complex)
     return bool(np.allclose(S + p.mirror(S), 0))
 
 
@@ -22,7 +22,7 @@ def t_conserve():
 
 def t_fib_sequence():
     p = hmqtf_product.HMQTF(d=12)
-    expected = np.array([1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144])
+    expected = np.array((1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144))
     return bool(np.allclose(p._fib, expected))
 
 
@@ -34,7 +34,7 @@ def t_phi_convergence():
 
 def t_fermison_norm():
     p = hmqtf_product.HMQTF(d=16)
-    norms = [np.linalg.norm(p.fermison(n)) for n in]
+    norms = [np.linalg.norm(p.fermison(n)) for n in (0, 3, 7, 15)]
     return bool(np.allclose(norms, 1.0))
 
 
@@ -45,7 +45,7 @@ def t_fermison_orthogonal():
 
 def t_fermison_batch():
     p = hmqtf_product.HMQTF(d=16)
-    S = p.fermison_batch([1, 3, 5, 7])
+    S = p.fermison_batch((1, 3, 5, 7))
     return bool(S.shape == (4, 16) and np.allclose(np.linalg.norm(S, axis=1), 1.0))
 
 
@@ -57,7 +57,7 @@ def t_limit_cycle():
 
 def t_limit_cycle_batch():
     p = hmqtf_product.HMQTF(d=8, a=-0.1, beta=1.0)
-    z0 = np.array([1 + 1j, 2 + 2j, 0.5 + 0.5j])
+    z0 = np.array((1 + 1j, 2 + 2j, 0.5 + 0.5j))
     z = p.limit_cycle_batch(z0, n_steps=300)
     return bool(z.shape == (3,) and np.all(np.isfinite(z)))
 
@@ -78,7 +78,7 @@ def t_evolve_accurate():
 
 def t_evolve_batch():
     p = hmqtf_product.HMQTF(d=8, gamma=0.01)
-    S = p.fermison_batch([0, 2, 4])
+    S = p.fermison_batch((0, 2, 4))
     rhos = p.evolve_batch(S, n_steps=200, dt=0.001)
     return bool(rhos.shape == (3, 8, 8))
 
@@ -200,7 +200,7 @@ def t_effective_energy():
 
 
 def run_all():
-    tests = [
+    tests = (
         t_mirror,
         t_fold,
         t_conserve,
@@ -231,5 +231,5 @@ def run_all():
         t_run,
         t_expected_energy,
         t_effective_energy,
-    ]
+    )
     return [t() for t in tests]
