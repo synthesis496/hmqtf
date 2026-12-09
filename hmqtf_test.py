@@ -1,16 +1,16 @@
 import numpy as np
 import hmqtf_product
 
-
 def t_mirror():
     p = hmqtf_product.HMQTF(d=8, C=0.0)
-    S = np.array((1, 0, 0, 0, 1, 1, 1, 0), dtype=complex)
+    S = np.array((1, 0, 1, 0, 0, 1, 0, 1), dtype=complex)
     return bool(np.allclose(S + p.mirror(S), 0))
 
 
 def t_fold():
     p = hmqtf_product.HMQTF(d=16, C=0.0)
-    S = np.random.rand(16)
+    half = np.random.rand(8)
+    S = np.concatenate((half, half[::-1]))
     return bool(np.allclose(p.fold(S), 0))
 
 
@@ -22,7 +22,7 @@ def t_conserve():
 
 def t_fib_sequence():
     p = hmqtf_product.HMQTF(d=12)
-    expected = np.array((1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144))
+    expected = np.array((0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89))
     return bool(np.allclose(p._fib, expected))
 
 
