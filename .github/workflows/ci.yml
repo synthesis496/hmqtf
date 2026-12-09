@@ -1,12 +1,14 @@
-name: HMQTF Verification & Physics Plots
+name: HMQTF Verification and Physics Plots
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
     paths-ignore:
-      - 'results/**'
+      - "results/**"
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -31,7 +33,7 @@ jobs:
           pip install matplotlib
 
       - name: Run HMQTF Verification Suite
-        run: python -c "import sys, hmqtf_test; r = hmqtf_test.run_all(); print(f'{sum(r)}/{len(r)} passed:', r); sys.exit(0 if all(r) else 1)"
+        run: python -c "import sys, hmqtf_test; r = hmqtf_test.run_all(); print(r); sys.exit(0 if all(r) else 1)"
 
       - name: Generate Physics Results and Plots
         run: python generate_results.py
@@ -49,4 +51,3 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add results/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update physics simulation results and plots [skip ci]" && git push)
-/
