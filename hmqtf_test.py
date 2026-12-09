@@ -133,7 +133,7 @@ def t_clone():
 def t_fib_clock():
     p = hmqtf_product.HMQTF(d=20, tau_0=1.0)
     t_peak = p._fib_clock[5]
-    return bool(p.fib_clock(t_peak) > p.fib_clock(t_peak + 0.5))
+    return bool(np.max(p.fib_clock(t_peak)) > np.max(p.fib_clock(t_peak + 0.5)))
 
 
 def t_trace_distance():
