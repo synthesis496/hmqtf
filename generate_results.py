@@ -10,7 +10,7 @@ os.makedirs("results", exist_ok=True)
 
 # 1. บันทึกผล Verification และ Benchmark
 test_res = hmqtf_test.run_all()
-bench_res = hmqtf_benchmark.run()
+bench_res = hmqtf_benchmark.run(d_list=(8, 16, 32))
 
 summary = {
     "verification": {
